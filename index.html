@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buenos días 🌹</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(255,255,255,0.4), rgba(255,255,255,0.05));
+    z-index: 1;
+  }
+
+  body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15), transparent),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.15), transparent);
+    animation: glow 6s ease-in-out infinite alternate;
+    z-index: 0;
+  }
+
+  @keyframes glow {
+    0% { opacity: .4; }
+    100% { opacity: .8; }
+  }
+
+  .falling {
+    position: absolute;
+    top: -80px;
+    animation: fall linear infinite;
+    opacity: 0.95;
+    z-index: 0;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-80px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0.4; }
+  }
+
+  .star {
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(white, rgba(255,255,255,0));
+    border-radius: 50%;
+  }
+
+  .rose { width: 50px; height: 50px; background: none; }
+
+  .rose svg {
+    width: 100%; height: 100%;
+    transform: rotate(calc(360deg * var(--rotation)));
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  }
+
+  .message {
+    position: absolute;
+    top: calc(50% + env(safe-area-inset-top));
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    text-align: center;
+    padding: 1.5rem 2rem;
+    background: rgba(255, 255, 255, 0.78);
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    color: #3b2f24;
+    max-width: 90%;
+    opacity: 0;
+    animation: fadeIn 2.5s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: translate(-50%, -55%); }
+    100% { opacity: 1; transform: translate(-50%, -50%); }
+  }
+
+  .message::before {
+    content: "";
+    position: absolute;
+    inset: -30px;
+    background: radial-gradient(rgba(255,200,230,0.4), rgba(255,200,230,0));
+    border-radius: 20px;
+    z-index: -1;
+    filter: blur(10px);
+  }
+
+  .message h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    margin-bottom: .6rem;
+  }
+
+  .message p {
+    font-size: clamp(1.1rem, 2.8vw, 1.3rem);
+    line-height: 1.6;
+  }
+
+  .galaxy-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    background: linear-gradient(45deg, #ffd1ff, #d63484, #6a0dad);
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 12px rgba(255,200,255,0.5);
+  }
+
+  @media (max-width: 600px) {
+    .message {
+      padding: 1rem 1.2rem;
+      max-width: 85%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<script>
+const total = 30;
+
+const roseSVG = `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="gradPetalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffb3c6"/>
+      <stop offset="100%" stop-color="#d63484"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(50,50)">
+    <circle r="12" fill="url(#gradPetalo)" />
+    <path d="M0,-12 C6,-10 10,-4 12,0 C10,4 6,10 0,12 C-6,10 -10,4 -12,0 C-10,-4 -6,-10 0,-12Z" fill="url(#gradPetalo)" />
+    <circle r="4" fill="#b10f52"/>
+  </g>
+</svg>`;
+
+for (let i = 0; i < total; i++) {
+  const el = document.createElement('div');
+  el.classList.add('falling');
+  const isRose = Math.random() < 0.6;
+  el.classList.add(isRose ? 'rose' : 'star');
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.animationDuration = 6 + Math.random() * 5 + 's';
+  el.style.animationDelay = Math.random() * 5 + 's';
+  el.style.setProperty('--rotation', Math.random());
+
+  if (isRose) el.innerHTML = roseSVG;
+  document.body.appendChild(el);
+}
+</script>
+
+<div class="message">
+  <h1>Buenos días ✨</h1>
+  <p><span class="galaxy-letter">B</span>uenos días, que hoy el mundo te abrace con cosas bonitas y que Dios te regale motivos para sonreír</p>
+</div>
+
+<!-- 🌐 TRACKER DE APERTURA -->
+<script>
+fetch("https://webhook.site/25c252f3-5486-4d62-a025-ba2a531ebdcc?abierto=si&hora=" + encodeURIComponent(new Date().toLocaleString()))
+  .catch(() => {});
+</script>
+
+</body>
+</html>
